@@ -47,40 +47,41 @@ export const supportedLocales: Array<{
   locale?: string;
   dir?: "ltr" | "rtl";
 }> = [
-  { code: "", displayName: "自动使用系统语言" },
-  { code: "zh_CN", displayName: "简体中文", locale: "zh-CN" },
-  { code: "zh_TW", displayName: "繁體中文", locale: "zh-TW" },
-  { code: "en_US", displayName: "English", locale: "en-US" },
-  { code: "ar_SA", displayName: "العربية", locale: "ar-SA", dir: "rtl" },
-  { code: "de_DE", displayName: "Deutsch", locale: "de-DE" },
-  { code: "es_ES", displayName: "Español", locale: "es-ES" },
-  { code: "fr_FR", displayName: "Français", locale: "fr-FR" },
-  { code: "id_ID", displayName: "Bahasa Indonesia", locale: "id-ID" },
-  { code: "it_IT", displayName: "Italiano", locale: "it-IT" },
-  { code: "ja_JP", displayName: "日本語", locale: "ja-JP" },
-  { code: "ko_KR", displayName: "한국어", locale: "ko-KR" },
-  { code: "pt_BR", displayName: "Português", locale: "pt-BR" },
-  { code: "ru_RU", displayName: "Русский", locale: "ru-RU" },
-  { code: "th_TH", displayName: "ไทย", locale: "th-TH" },
-  { code: "tr_TR", displayName: "Türkçe", locale: "tr-TR" },
-  { code: "vi_VN", displayName: "Tiếng Việt", locale: "vi-VN" },
-];
+    { code: "", displayName: "自动使用系统语言" },
+    { code: "zh_CN", displayName: "简体中文", locale: "zh-CN" },
+    { code: "zh_TW", displayName: "繁體中文", locale: "zh-TW" },
+    { code: "en_US", displayName: "English", locale: "en-US" },
+    { code: "ar_SA", displayName: "العربية", locale: "ar-SA", dir: "rtl" },
+    { code: "de_DE", displayName: "Deutsch", locale: "de-DE" },
+    { code: "es_ES", displayName: "Español", locale: "es-ES" },
+    { code: "fr_FR", displayName: "Français", locale: "fr-FR" },
+    { code: "id_ID", displayName: "Bahasa Indonesia", locale: "id-ID" },
+    { code: "it_IT", displayName: "Italiano", locale: "it-IT" },
+    { code: "ja_JP", displayName: "日本語", locale: "ja-JP" },
+    { code: "ko_KR", displayName: "한국어", locale: "ko-KR" },
+    { code: "pt_BR", displayName: "Português", locale: "pt-BR" },
+    { code: "ru_RU", displayName: "Русский", locale: "ru-RU" },
+    { code: "th_TH", displayName: "ไทย", locale: "th-TH" },
+    { code: "tr_TR", displayName: "Türkçe", locale: "tr-TR" },
+    { code: "vi_VN", displayName: "Tiếng Việt", locale: "vi-VN" },
+  ];
 
 export const accentColorOptions: Array<{
   key: AccentColor;
   color: string;
   border: string;
 }> = [
-  { key: "green", color: "#09B83E", border: "rgba(136, 214, 108, 0.5)" },
-  { key: "purple", color: "#8363FF", border: "rgba(131, 99, 255, 0.5)" },
-  { key: "blue", color: "#0E9DEC", border: "rgba(90, 178, 255, 0.5)" },
-  { key: "pink", color: "#E04DAE", border: "rgba(253, 124, 159, 0.5)" },
-];
+    { key: "green", color: "#09B83E", border: "rgba(136, 214, 108, 0.5)" },
+    { key: "purple", color: "#8363FF", border: "rgba(131, 99, 255, 0.5)" },
+    { key: "blue", color: "#0E9DEC", border: "rgba(90, 178, 255, 0.5)" },
+    { key: "pink", color: "#E04DAE", border: "rgba(253, 124, 159, 0.5)" },
+  ];
 
 const translations: Record<string, Record<TranslationKey, string>> = {
   "zh-CN": {
     "tabs.records": "快记",
     "tabs.insight": "洞见",
+    "tabs.arrangements": "安排",
     "tabs.mine": "我的",
     "search.close": "关闭搜索",
     "search.placeholder": "搜索快记...",
@@ -273,6 +274,7 @@ const translations: Record<string, Record<TranslationKey, string>> = {
   "zh-TW": {
     "tabs.records": "快記",
     "tabs.insight": "洞見",
+    "tabs.arrangements": "安排",
     "tabs.mine": "我的",
     "search.close": "關閉搜尋",
     "search.placeholder": "搜尋快記...",
@@ -465,6 +467,7 @@ const translations: Record<string, Record<TranslationKey, string>> = {
   "en-US": {
     "tabs.records": "Notes",
     "tabs.insight": "Insight",
+    "tabs.arrangements": "Plans",
     "tabs.mine": "Me",
     "search.close": "Close search",
     "search.placeholder": "Search notes...",
@@ -657,6 +660,7 @@ const translations: Record<string, Record<TranslationKey, string>> = {
   "ar-SA": {
     "tabs.records": "ملاحظات",
     "tabs.insight": "رؤى",
+    "tabs.arrangements": "خطط",
     "tabs.mine": "أنا",
     "settings.title": "الإعدادات",
     "settings.appearance": "المظهر",

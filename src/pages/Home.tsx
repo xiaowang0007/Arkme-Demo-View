@@ -6,6 +6,10 @@ import ChatList from "@/components/ChatList";
 import RecordDetailSheet from "@/components/RecordDetailSheet";
 import RecordFullDetailScreen from "@/components/RecordFullDetailScreen";
 import Records from "@/pages/Records";
+import ArrangementList from "@/components/arrangement/ArrangementList";
+import ArrangementForm from "@/components/arrangement/ArrangementForm";
+import CalendarView from "@/components/arrangement/CalendarView";
+import { Plus } from "lucide-react";
 import { aiConversationLogEntries } from "@/data/aiConversationLog";
 import { useCandidateProfile } from "@/data/candidateProfile";
 import {
@@ -58,6 +62,7 @@ type TabItem = {
 const tabs: TabItem[] = [
   { key: "records" },
   { key: "insight" },
+  { key: "arrangements" },
   { key: "mine" },
 ];
 
@@ -73,10 +78,10 @@ type QuickSearchType = "image" | "audio" | "link" | "file" | "longArticle" | "co
 type ConversationReturnContext =
   | { mode: "drawer" }
   | {
-      mode: "previous";
-      recordDetail: RecordItem | null;
-      recordSnapshot: RecordItem | null;
-    };
+    mode: "previous";
+    recordDetail: RecordItem | null;
+    recordSnapshot: RecordItem | null;
+  };
 
 type TestConversationSummary = {
   conversationId: string;
@@ -345,6 +350,9 @@ export default function Home({ currentPage, onNavigate }: HomeProps) {
   const [settingsView, setSettingsView] = React.useState<null | "settings" | "appearance" | "about">(
     null
   );
+  const [arrangementFormOpen, setArrangementFormOpen] = React.useState(false);
+  const arrangementView = React.useState<"list" | "calendar">("list");
+  const [arrangementViewMode, setArrangementViewMode] = arrangementView;
   const [searchQuery, setSearchQuery] = React.useState("");
   const [searchHistory, setSearchHistory] = React.useState(getInitialSearchHistory);
   const [recordDetail, setRecordDetail] = React.useState<RecordItem | null>(null);
@@ -530,8 +538,8 @@ export default function Home({ currentPage, onNavigate }: HomeProps) {
           const privateIdentity =
             !isGroup
               ? testIdentities.find(
-                  (item) => getPrivateConversationId(item.id) === message.conversationId
-                )
+                (item) => getPrivateConversationId(item.id) === message.conversationId
+              )
               : null;
           const sourceLabel = isGroup ? group?.name : privateIdentity?.name;
           const iconLabel = isGroup ? group?.avatarLabel : privateIdentity?.avatarLabel;
@@ -737,8 +745,8 @@ export default function Home({ currentPage, onNavigate }: HomeProps) {
     () =>
       recordDetail
         ? mineStatisticRecords.filter(
-            (record) => record.referencedRecord?.uid === recordDetail.uid
-          )
+          (record) => record.referencedRecord?.uid === recordDetail.uid
+        )
         : [],
     [mineStatisticRecords, recordDetail]
   );
@@ -1174,6 +1182,16 @@ export default function Home({ currentPage, onNavigate }: HomeProps) {
       return <InsightPreview />;
     }
 
+    if (currentPage === "arrangements") {
+      return (
+        <ArrangementsPage
+          viewMode={arrangementViewMode}
+          onSetViewMode={setArrangementViewMode}
+          onOpenForm={() => setArrangementFormOpen(true)}
+        />
+      );
+    }
+
     return (
       <div className="flex h-full flex-col bg-bg">
         <MobileHeader
@@ -1235,6 +1253,10 @@ export default function Home({ currentPage, onNavigate }: HomeProps) {
             record={recordSnapshot}
             onClose={() => setRecordSnapshot(null)}
             onOpenSource={openSourceConversation}
+          />
+          <ArrangementForm
+            open={arrangementFormOpen}
+            onClose={() => setArrangementFormOpen(false)}
           />
         </div>
       }
@@ -2094,7 +2116,7 @@ function TestConversationDrawerItem({
         </div>
         <p className="mt-0.5 truncate text-xs leading-4 text-text-muted">
           {summary.conversationType === "group" &&
-          summary.latestMessage.sender === "identity"
+            summary.latestMessage.sender === "identity"
             ? `${summary.memberIdentities.find((identity) => identity.id === summary.latestMessage.identityId)?.name ?? "成员"}：${summary.latestMessage.text}`
             : summary.latestMessage.text}
         </p>
@@ -2671,6 +2693,69 @@ function AnswerGuideChat({ onBack }: { onBack: () => void }) {
   );
 }
 
+function ArrangementsPage({
+  viewMode,
+  onSetViewMode,
+  onOpenForm,
+}: {
+  viewMode: "list" | "calendar";
+  onSetViewMode: (mode: "list" | "calendar") => void;
+  onOpenForm: () => void;
+}) {
+  const { t } = usePreferences();
+
+  return (
+    <div className="flex h-full flex-col bg-bg">
+      <header className="flex h-14 shrink-0 items-center justify-between bg-bg px-4">
+        <h1 className="text-lg font-semibold text-text">{t("tabs.arrangements")}</h1>
+        <button
+          type="button"
+          onClick={onOpenForm}
+          className="flex h-10 w-10 items-center justify-center rounded-full text-primary transition hover:bg-primary-soft active:scale-90"
+          aria-label="创建安排"
+        >
+          <Plus className="h-6 w-6" />
+        </button>
+      </header>
+
+      <div className="mx-4 flex rounded-[10px] bg-surface p-1">
+        <button
+          type="button"
+          onClick={() => onSetViewMode("list")}
+          className={cn(
+            "flex-1 rounded-[8px] py-1.5 text-[13px] leading-5 transition",
+            viewMode === "list"
+              ? "bg-white font-medium text-text shadow-sm"
+              : "text-text-tertiary"
+          )}
+        >
+          列表
+        </button>
+        <button
+          type="button"
+          onClick={() => onSetViewMode("calendar")}
+          className={cn(
+            "flex-1 rounded-[8px] py-1.5 text-[13px] leading-5 transition",
+            viewMode === "calendar"
+              ? "bg-white font-medium text-text shadow-sm"
+              : "text-text-tertiary"
+          )}
+        >
+          日历
+        </button>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto pt-4">
+        {viewMode === "list" ? (
+          <ArrangementList />
+        ) : (
+          <CalendarView />
+        )}
+      </div>
+    </div>
+  );
+}
+
 function MobileBottomNavigation({
   currentPage,
   onNavigate,
@@ -3130,11 +3215,10 @@ function SettingsScreen({
           />
           <SettingsListItem
             title={t("settings.language")}
-            description={`${t("settings.current")}：${
-              localeCode === ""
-                ? t("settings.followSystem")
-                : getLocaleDisplayName(localeCode, resolvedLocale)
-            }`}
+            description={`${t("settings.current")}：${localeCode === ""
+              ? t("settings.followSystem")
+              : getLocaleDisplayName(localeCode, resolvedLocale)
+              }`}
             onClick={() => setShowLanguageSheet(true)}
           />
         </div>
@@ -3431,6 +3515,7 @@ function ThemePreview({ mode }: { mode: ResolvedTheme }) {
 function getTabLabel(page: PageType, t: ReturnType<typeof usePreferences>["t"]) {
   if (page === "records") return t("tabs.records");
   if (page === "insight") return t("tabs.insight");
+  if (page === "arrangements") return t("tabs.arrangements");
   return t("tabs.mine");
 }
 
